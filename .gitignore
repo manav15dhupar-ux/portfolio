@@ -1,0 +1,13 @@
+# Dependencies
+node_modules
+dist
+dist-ssr
+
+# Local env files (never commit real API keys)
+.env
+.env.local
+.env.*.local
+
+# OS / Editor
+.DS_Store
+*.local

@@ -77,7 +77,7 @@ function LocalTimeChip() {
   }
 
   return (
-    <div className="inline-flex max-w-full flex-col gap-0.5 rounded-2xl border border-bg/20 bg-soft/15 px-4 py-2.5 font-mono text-[11px] leading-snug text-bg">
+    <div className="inline-flex min-h-[54px] max-w-full flex-col gap-0.5 rounded-2xl border border-bg/20 bg-soft/15 px-4 py-2.5 font-mono text-[11px] leading-snug text-bg">
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
         <span
           aria-hidden="true"

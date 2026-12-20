@@ -31,17 +31,11 @@ export function ProjectCard({
   project,
   index,
   total,
-  progress,
   enableStacking,
+  scale,
 }) {
   const [imgError, setImgError] = useState(false);
   const paddedId = String(project.id).padStart(2, '0');
-
-  // Smooth transform-only scale down as subsequent cards slide over on desktop
-  const targetScale = 1 - (total - 1 - index) * 0.04;
-  const rangeStart = index / total;
-  const rangeEnd = 1;
-  const scale = useTransform(progress, [rangeStart, rangeEnd], [1, targetScale]);
 
   return (
     <div
@@ -57,7 +51,7 @@ export function ProjectCard({
       }
     >
       <motion.article
-        style={enableStacking ? { scale, transformOrigin: 'top center' } : undefined}
+        style={enableStacking && scale ? { scale, transformOrigin: 'top center' } : undefined}
         className="group relative mx-auto max-w-[1120px] overflow-hidden rounded-[28px] border border-bg/20 bg-bg text-ink shadow-[0_32px_70px_-34px_rgba(20,28,31,0.68)] transition-colors duration-300 hover:border-soft will-change-transform"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -83,14 +77,19 @@ export function ProjectCard({
             {/* Screenshot container */}
             <div className="relative h-[190px] w-full overflow-hidden bg-card sm:h-[230px] lg:h-[250px] xl:h-[275px]">
               {!imgError && project.image ? (
-                <img
-                  src={project.image}
-                  alt={`${project.title} preview screenshot`}
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setImgError(true)}
-                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                />
+                <picture className="block h-full w-full">
+                  <source srcSet={project.image} type="image/webp" />
+                  <img
+                    src={project.imageFallback}
+                    alt={`${project.title} preview screenshot`}
+                    width={project.imageWidth}
+                    height={project.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setImgError(true)}
+                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                  />
+                </picture>
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
                   <span className="font-display text-3xl italic text-ink/70">
@@ -208,5 +207,21 @@ export function ProjectCard({
         </div>
       </motion.article>
     </div>
+  );
+}
+
+export function StackedProjectCard({ project, index, total, progress }) {
+  const targetScale = 1 - (total - 1 - index) * 0.04;
+  const rangeStart = index / total;
+  const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
+
+  return (
+    <ProjectCard
+      project={project}
+      index={index}
+      total={total}
+      enableStacking
+      scale={scale}
+    />
   );
 }

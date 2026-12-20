@@ -14,6 +14,7 @@ const LOGICAL_SIZE = 640;
 export function SkillsOrbit() {
   const wrapperRef = useRef(null);
   const [scale, setScale] = useState(1);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -30,6 +31,17 @@ export function SkillsOrbit() {
     const ro = new ResizeObserver(updateScale);
     ro.observe(el);
     return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -67,7 +79,9 @@ export function SkillsOrbit() {
           className="relative aspect-square w-full max-w-[640px]"
         >
           <div
-            className="orbit-stage absolute left-1/2 top-1/2 flex h-[640px] w-[640px] items-center justify-center"
+            className={`orbit-stage absolute left-1/2 top-1/2 flex h-[640px] w-[640px] items-center justify-center ${
+              isVisible ? '' : 'is-paused'
+            }`}
             style={{
               transform: `translate(-50%, -50%) scale(${scale})`,
               transformOrigin: 'center center',

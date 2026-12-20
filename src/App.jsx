@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { useLenis } from './hooks/useLenis';
 import { PaperGrain } from './components/PaperGrain';
@@ -8,12 +8,19 @@ import { Header } from './components/Header';
 import { MenuOverlay } from './components/MenuOverlay';
 import { Hero } from './sections/Hero';
 import { ProofBand } from './sections/ProofBand';
-import { SkillsOrbit } from './sections/SkillsOrbit';
 import { About } from './sections/About';
-import { Projects } from './sections/Projects';
 import { Education } from './sections/Education';
-import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
+
+const SkillsOrbit = lazy(() =>
+  import('./sections/SkillsOrbit').then((module) => ({ default: module.SkillsOrbit }))
+);
+const Projects = lazy(() =>
+  import('./sections/Projects').then((module) => ({ default: module.Projects }))
+);
+const Contact = lazy(() =>
+  import('./sections/Contact').then((module) => ({ default: module.Contact }))
+);
 
 const SECTION_IDS = ['about', 'projects', 'education', 'contact'];
 
@@ -182,11 +189,17 @@ export default function App() {
         <main>
           <Hero onNavigate={handleNavigate} />
           <ProofBand />
-          <SkillsOrbit />
+          <Suspense fallback={null}>
+            <SkillsOrbit />
+          </Suspense>
           <About />
-          <Projects />
+          <Suspense fallback={null}>
+            <Projects />
+          </Suspense>
           <Education />
-          <Contact />
+          <Suspense fallback={null}>
+            <Contact />
+          </Suspense>
         </main>
 
         <Footer onNavigate={handleNavigate} />

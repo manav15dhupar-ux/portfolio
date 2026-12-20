@@ -166,6 +166,15 @@
   animation-play-state: paused;
 }
 
+.orbit-stage.is-paused .orbit-ring-inner,
+.orbit-stage.is-paused .orbit-chip-inner,
+.orbit-stage.is-paused .orbit-ring-middle,
+.orbit-stage.is-paused .orbit-chip-middle,
+.orbit-stage.is-paused .orbit-ring-outer,
+.orbit-stage.is-paused .orbit-chip-outer {
+  animation-play-state: paused;
+}
+
 /* Respect user motion preferences globally */
 @media (prefers-reduced-motion: reduce) {
   .status-dot,

@@ -51,15 +51,20 @@ export function Hero({ onNavigate }) {
         >
           <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-full rounded-b-[16px] bg-soft">
             {!imgError ? (
-              <img
-                src={profile.photoUrl}
-                alt={`Portrait of ${profile.name}`}
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                onError={() => setImgError(true)}
-                className="h-full w-full scale-[1.03] object-cover object-top mix-blend-multiply"
-              />
+              <picture className="block h-full w-full">
+                <source srcSet={profile.photoUrl} type="image/webp" />
+                <img
+                  src={profile.photoFallbackUrl}
+                  alt={`Portrait of ${profile.name}`}
+                  width={900}
+                  height={812}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  onError={() => setImgError(true)}
+                  className="h-full w-full scale-[1.03] object-cover object-top mix-blend-multiply"
+                />
+              </picture>
             ) : (
               <div className="flex h-full w-full items-center justify-center">
                 <span className="font-display text-6xl italic text-ink">

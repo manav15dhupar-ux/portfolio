@@ -2,8 +2,25 @@ import { useEffect, useRef, useState } from 'react';
 import { useScroll } from 'framer-motion';
 import { projects } from '../data/projects';
 import { SectionHeading } from '../components/SectionHeading';
-import { ProjectCard } from '../components/ProjectCard';
+import { ProjectCard, StackedProjectCard } from '../components/ProjectCard';
 import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
+
+function StackedProjectCards({ stackRef }) {
+  const { scrollYProgress } = useScroll({
+    target: stackRef,
+    offset: ['start start', 'end end'],
+  });
+
+  return projects.map((project, index) => (
+    <StackedProjectCard
+      key={project.id}
+      project={project}
+      index={index}
+      total={projects.length}
+      progress={scrollYProgress}
+    />
+  ));
+}
 
 /**
  * Section 02 — Projects (Dark --ink band)
@@ -12,7 +29,9 @@ import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
  */
 export function Projects() {
   const prefersReduced = usePrefersReducedMotion();
+  const sectionRef = useRef(null);
   const stackRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() => {
     if (typeof window === 'undefined') return false;
     return window.matchMedia('(min-width: 1024px)').matches;
@@ -26,15 +45,23 @@ export function Projects() {
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  const enableStacking = isDesktop && !prefersReduced;
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
 
-  const { scrollYProgress } = useScroll({
-    target: stackRef,
-    offset: ['start start', 'end end'],
-  });
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsVisible(entry.isIntersecting);
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  const enableStacking = isDesktop && !prefersReduced;
+  const trackStack = enableStacking && isVisible;
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
       aria-labelledby="projects-heading"
       className="w-full bg-ink text-bg"
@@ -57,16 +84,19 @@ export function Projects() {
               : 'relative flex flex-col gap-8'
           }
         >
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              total={projects.length}
-              progress={scrollYProgress}
-              enableStacking={enableStacking}
-            />
-          ))}
+          {trackStack ? (
+            <StackedProjectCards stackRef={stackRef} />
+          ) : (
+            projects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                total={projects.length}
+                enableStacking={enableStacking}
+              />
+            ))
+          )}
         </div>
       </div>
     </section>

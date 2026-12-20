@@ -176,11 +176,18 @@ export function MenuOverlay({
                       transition={{ duration: prefersReduced ? 0 : 0.25 }}
                       className="relative h-full w-full"
                     >
-                      <img
-                        src={profile.photoUrl}
-                        alt=""
-                        className="h-full w-full object-cover object-top"
-                      />
+                      <picture className="block h-full w-full">
+                        <source srcSet={profile.photoUrl} type="image/webp" />
+                        <img
+                          src={profile.photoFallbackUrl}
+                          alt=""
+                          width={900}
+                          height={812}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </picture>
                       <div className="pointer-events-none absolute inset-0 bg-soft/10 mix-blend-multiply" />
                       <div className="absolute inset-x-0 bottom-0 bg-ink/80 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-bg">
                         01 · {profile.name}
@@ -202,11 +209,18 @@ export function MenuOverlay({
                         <span className="h-2 w-2 rounded-full bg-soft" />
                         <span className="h-2 w-2 rounded-full bg-ink/25" />
                       </div>
-                      <img
-                        src={projects[0].image}
-                        alt=""
-                        className="min-h-0 w-full flex-1 object-cover object-top"
-                      />
+                      <picture className="flex min-h-0 w-full flex-1">
+                        <source srcSet={projects[0].image} type="image/webp" />
+                        <img
+                          src={projects[0].imageFallback}
+                          alt=""
+                          width={projects[0].imageWidth}
+                          height={projects[0].imageHeight}
+                          loading="lazy"
+                          decoding="async"
+                          className="min-h-0 w-full flex-1 object-cover object-top"
+                        />
+                      </picture>
                       <div className="border-t border-border bg-bg px-5 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
                         02 · {projects[0].title} &amp; {projects.length - 1} more
                       </div>

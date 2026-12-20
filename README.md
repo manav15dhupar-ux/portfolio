@@ -92,14 +92,14 @@ Double-check `git status` before pushing to confirm `.env` is ignored.
    - **Value:** your Web3Forms access key
    - **Environments:** Production, Preview, and Development
 5. Click **Deploy**.
-6. *(Optional)* Update `og:url` in `index.html` to match your final Vercel URL (e.g., `https://manavdhupar.vercel.app`). If you want PNG social previews for platforms that ignore SVG (like X/LinkedIn), export `public/og-image.svg` to `public/og-image.png` (1200×630) and update the two `og:image` / `twitter:image` tags.
+6. Live site URLs (`canonical`, `og:url`, `og:image`, and `twitter:image`) in `index.html` point to `https://manavdhupar.vercel.app` using the `1200×630` PNG at `public/og-image.png`.
 
 ## Pre-Launch Checklist
 
-- [ ] `public/manav.jpg` added and cropped cleanly
+- [x] `public/manav.jpg` added and cropped cleanly
 - [ ] `public/Manav_Dhupar_Resume.pdf` added and downloads correctly
 - [ ] `VITE_WEB3FORMS_KEY` added in `.env` (local) and Vercel Environment Variables (prod)
 - [ ] Test sending one real contact form message and verify delivery to `manavdhupar006@gmail.com`
-- [ ] Update `og:url` in `index.html` after your Vercel domain is assigned
-- [ ] Optional: convert `public/og-image.svg` → `public/og-image.png` for LinkedIn/X previews
+- [x] `canonical`, `og:url`, `og:image`, and `twitter:image` set to `https://manavdhupar.vercel.app`
+- [x] `public/og-image.png` (`1200×630`) generated and committed
 - [ ] Verify every `MENU` link, GitHub link, Live link, and mobile layout

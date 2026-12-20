@@ -7,7 +7,7 @@ const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
 /**
  * Section 03 — Education
- * Clean editorial presentation (no certifications UI or placeholders).
+ * Clean editorial card on --bg (no certifications UI or placeholders).
  */
 export function Education() {
   const prefersReduced = usePrefersReducedMotion();
@@ -16,7 +16,7 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="mx-auto max-w-[1440px] border-t border-border px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32"
+      className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32"
     >
       <SectionHeading
         headingId="education-heading"
@@ -24,33 +24,33 @@ export function Education() {
         title="Education"
       />
 
-      <div className="divide-y divide-border border-y border-border">
+      <div className="space-y-5">
         {profile.education.map((entry, idx) => (
           <motion.article
             key={entry.institution}
             initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{
               duration: prefersReduced ? 0 : 0.72,
               delay: prefersReduced ? 0 : idx * 0.08,
               ease: EASE_EDITORIAL,
             }}
-            className="grid grid-cols-1 gap-6 py-9 sm:py-11 lg:grid-cols-12 lg:items-center lg:gap-10"
+            className="grid grid-cols-1 gap-6 rounded-[28px] border border-border bg-card p-7 transition-colors duration-300 hover:border-soft sm:p-9 lg:grid-cols-12 lg:items-center lg:gap-10"
           >
             {/* Left: Expected graduation */}
             <div className="lg:col-span-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
                 Expected Graduation
               </p>
-              <p className="mt-1.5 font-sans text-2xl font-medium tracking-[-0.02em] text-ink">
+              <p className="mt-1.5 font-display text-[2.4rem] font-normal leading-none tracking-[-0.02em] text-ink">
                 {entry.expectedGraduation}
               </p>
             </div>
 
             {/* Middle: Degree & Institution */}
             <div className="lg:col-span-6">
-              <h3 className="font-sans text-xl font-bold leading-snug tracking-[-0.015em] text-ink sm:text-[1.4rem]">
+              <h3 className="font-sans text-xl font-bold leading-snug tracking-[-0.015em] text-ink sm:text-[1.45rem]">
                 {entry.degree}
               </h3>
               <p className="mt-2 font-sans text-base text-ink/85">

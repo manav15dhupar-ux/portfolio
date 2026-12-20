@@ -24,6 +24,8 @@ export const projects = [
     githubUrl: 'https://github.com/manav15dhupar-ux/GaneshNiti_',
     liveUrl: 'https://ganeshniti.onrender.com',
     liveLabel: 'Live',
+    image: '/projects/ganeshniti.png',
+    previewUrl: 'ganeshniti.onrender.com',
   },
   {
     id: 2,
@@ -32,12 +34,14 @@ export const projects = [
     title: 'Redrob AI Candidate Ranker',
     subtitle: 'Explainable Candidate Ranking',
     description:
-      'Shortlisting from a big candidate pool is slow, and black-box scores are hard to trust. This system ranks candidates against a job description using transparent rule-based scoring on skill matches, experience, GitHub activity and recruiter response rate. Every candidate in the top 100 comes with a plain-English reasoning line explaining the score. A Streamlit dashboard shows the top 10 and top 100, summary metrics and a one-click submission CSV download.',
-    highlight: 'Every rank comes with human-readable reasoning',
+      'From a pool of 100,000 resumes, the system ranks the top 100 candidates against a job description using transparent rule-based scoring on skill matches, experience, GitHub activity and recruiter response rate. Every candidate comes with a plain-English reasoning line, and the Streamlit dashboard highlights the top 10, summary metrics and a one-click submission CSV.',
+    highlight: 'Top 100 / top 10 ranked with plain-English reasoning',
     stack: ['Python', 'Streamlit', 'CSV', 'JSON'],
     githubUrl: 'https://github.com/manav15dhupar-ux/redrob-ai-ranker',
     liveUrl: 'https://redrob-ai-ranker-63refykqyydt9n98nvyco6.streamlit.app/',
     liveLabel: 'Live',
+    image: '/projects/redrob.png',
+    previewUrl: 'redrob-ai-ranker.streamlit.app',
   },
   {
     id: 3,
@@ -52,6 +56,8 @@ export const projects = [
     githubUrl: 'https://github.com/manav15dhupar-ux/codepusher',
     liveUrl: null,
     badge: 'Open source · MIT',
+    image: '/projects/codepusher.png',
+    previewUrl: 'github.com/manav15dhupar-ux/codepusher',
   },
   {
     id: 4,
@@ -66,5 +72,7 @@ export const projects = [
     githubUrl: 'https://github.com/manav15dhupar-ux/dsa-solutions',
     liveUrl: null,
     badge: 'LeetCode + Codeforces',
+    image: '/projects/dsa-solutions.png',
+    previewUrl: 'github.com/manav15dhupar-ux/dsa-solutions',
   },
 ];

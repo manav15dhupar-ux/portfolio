@@ -7,10 +7,9 @@ const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
 /**
  * Editorial Hero section:
- * - Fluid 8–14vw Cormorant Garamond name with surname in italic and tight --accent full stop
- * - Right-side editorial detail block (location, focus, hairline rule, rotating badge)
- * - Masked slide-up entrance synchronized with the IntroCurtain wipe
- * - Balanced two-line tagline, mono "Open to internships" status chip, magnetic CTAs
+ * - Fluid Cormorant Garamond display name with italic surname & tight smaller --accent period
+ * - Right-side editorial detail block (location, focus, thin rule, rotating circular badge)
+ * - Balanced tagline + "Open to internships" chip + 3 proof tiles (100K / 4 / 2)
  */
 export function Hero({ onNavigate }) {
   const prefersReduced = usePrefersReducedMotion();
@@ -39,12 +38,12 @@ export function Hero({ onNavigate }) {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1440px] flex-col justify-between px-5 pb-10 pt-10 sm:px-8 sm:pt-14 lg:px-12 lg:pb-12 lg:pt-16"
+      className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1440px] flex-col justify-between px-5 pb-10 pt-8 sm:px-8 sm:pt-12 lg:px-12 lg:pb-12 lg:pt-14"
     >
       {/* Top editorial metadata row */}
       <motion.div
-        {...fadeUp(0.42)}
-        className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5"
+        {...fadeUp(0.38)}
+        className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4"
       >
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
           Portfolio · Vol. 01
@@ -55,23 +54,23 @@ export function Hero({ onNavigate }) {
       </motion.div>
 
       {/* Main asymmetric hero stage */}
-      <div className="my-auto py-12 sm:py-16 lg:py-20">
+      <div className="my-auto py-10 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           {/* Left 9 cols: huge display name */}
           <div className="lg:col-span-9">
             <h1 className="font-display font-normal text-ink">
               <span className="block overflow-hidden pb-1">
                 <motion.span
-                  {...lineReveal(0.3)}
-                  className="block text-[clamp(4.1rem,12.5vw,11.2rem)] leading-[0.88] tracking-[-0.03em]"
+                  {...lineReveal(0.28)}
+                  className="block text-[clamp(4rem,12.2vw,10.8rem)] leading-[0.88] tracking-[-0.03em]"
                 >
                   {profile.firstName}
                 </motion.span>
               </span>
               <span className="block overflow-hidden pb-2 sm:pl-[8%] lg:pl-[14%]">
                 <motion.span
-                  {...lineReveal(0.42)}
-                  className="inline-block pr-4 text-[clamp(4.1rem,12.5vw,11.2rem)] italic leading-[0.88] tracking-[-0.025em] text-ink"
+                  {...lineReveal(0.4)}
+                  className="inline-block pr-4 text-[clamp(4rem,12.2vw,10.8rem)] italic leading-[0.88] tracking-[-0.025em] text-ink"
                 >
                   {profile.lastName}
                   <span
@@ -85,9 +84,9 @@ export function Hero({ onNavigate }) {
             </h1>
           </div>
 
-          {/* Right 3 cols: clean editorial detail block */}
+          {/* Right 3 cols: clean editorial detail block + rotating badge */}
           <motion.aside
-            {...fadeUp(0.56)}
+            {...fadeUp(0.52)}
             aria-label="Current details"
             className="flex items-end justify-between gap-6 border-t border-border pt-6 lg:col-span-3 lg:flex-col lg:items-end lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 lg:text-right"
           >
@@ -111,7 +110,6 @@ export function Hero({ onNavigate }) {
               </div>
             </div>
 
-            {/* Thin rule + rotating circular text badge */}
             <div className="flex flex-col items-end gap-4">
               <span
                 aria-hidden="true"
@@ -150,12 +148,11 @@ export function Hero({ onNavigate }) {
           </motion.aside>
         </div>
 
-        {/* Lower block: mono status chip + balanced tagline + CTAs */}
+        {/* Lower block: status chip + balanced tagline + CTAs */}
         <motion.div
-          {...fadeUp(0.64)}
-          className="mt-10 grid grid-cols-1 gap-8 border-t border-border pt-7 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-10"
+          {...fadeUp(0.6)}
+          className="mt-9 grid grid-cols-1 gap-8 border-t border-border pt-7 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-10"
         >
-          {/* Left column: proper mono status chip */}
           <div className="lg:col-span-4">
             <span
               className="inline-flex items-center gap-2.5 rounded-full border border-border bg-soft-pill px-4 py-2 font-mono text-[11px] font-medium tracking-[0.04em] text-ink"
@@ -169,16 +166,15 @@ export function Hero({ onNavigate }) {
             </span>
           </div>
 
-          {/* Right column: balanced two-line tagline + primary/secondary CTAs */}
           <div className="lg:col-span-8 lg:pl-6">
             <p
-              className="max-w-3xl font-sans text-xl font-normal leading-[1.35] tracking-[-0.01em] text-ink sm:text-2xl lg:text-[1.8rem]"
+              className="max-w-3xl font-sans text-xl font-normal leading-[1.35] tracking-[-0.01em] text-ink sm:text-2xl lg:text-[1.78rem]"
               style={{ textWrap: 'balance' }}
             >
               {profile.tagline}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
               <MagneticButton>
                 <a
                   href="#projects"
@@ -207,11 +203,32 @@ export function Hero({ onNavigate }) {
             </div>
           </div>
         </motion.div>
+
+        {/* Three proof tiles */}
+        <motion.div
+          {...fadeUp(0.7)}
+          aria-label="Highlights"
+          className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5"
+        >
+          {profile.proofTiles.map((tile) => (
+            <div
+              key={tile.label}
+              className="group flex items-baseline justify-between gap-4 rounded-2xl border border-border bg-card px-5 py-4 transition-[transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-soft sm:flex-col sm:items-start sm:justify-center sm:gap-1 sm:px-6 sm:py-5"
+            >
+              <span className="font-display text-[clamp(2.3rem,4vw,3.3rem)] font-medium leading-none tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent">
+                {tile.value}
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                {tile.label}
+              </span>
+            </div>
+          ))}
+        </motion.div>
       </div>
 
       {/* Bottom scroll cue */}
       <motion.div
-        {...fadeUp(0.76)}
+        {...fadeUp(0.78)}
         className="flex items-center justify-between pt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent"
       >
         <span>Scroll to explore</span>

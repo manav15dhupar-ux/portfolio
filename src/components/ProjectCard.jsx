@@ -1,7 +1,5 @@
-import { motion } from 'framer-motion';
-import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
-
-const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
+import { useState } from 'react';
+import { motion, useTransform } from 'framer-motion';
 
 function GitHubIcon() {
   return (
@@ -22,137 +20,193 @@ function GitHubIcon() {
 }
 
 /**
- * Editorial project card matching the uploaded reference structure:
- * - Rounded 24px --card surface, hairline border, soft shadow
- * - Normal system cursor everywhere (no custom cursor / floating label)
- * - Hover lift, --soft border glow, and faint ghost watermark sliding subtly
- * - Ghost number (01–04) positioned above the divider so it never overlaps pills
+ * Sticky-stacking project card for the dark --ink Projects band:
+ * - --bg fill, 28px radius, crisp hairline border
+ * - Top browser-frame screenshot (three small dots, URL bar, object-cover image)
+ * - Exact metadata, GitHub circle, Live/badge pill, title/subtitle, description,
+ *   star highlight chip, faint ghost watermark strictly ABOVE divider, stack pills
+ * - System cursor only everywhere
  */
-export function ProjectCard({ project, index, total }) {
-  const prefersReduced = usePrefersReducedMotion();
-
+export function ProjectCard({
+  project,
+  index,
+  total,
+  progress,
+  enableStacking,
+}) {
+  const [imgError, setImgError] = useState(false);
   const paddedId = String(project.id).padStart(2, '0');
-  const isRightColumn = index % 2 === 1;
-  const hasConnectorBelow = index + 2 < total;
+
+  // Smooth transform-only scale down as subsequent cards slide over on desktop
+  const targetScale = 1 - (total - 1 - index) * 0.04;
+  const rangeStart = index / total;
+  const rangeEnd = 1;
+  const scale = useTransform(progress, [rangeStart, rangeEnd], [1, targetScale]);
 
   return (
-    <motion.div
-      initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: prefersReduced ? 0 : 0.72,
-        delay: prefersReduced ? 0 : isRightColumn ? 0.12 : 0.04,
-        ease: EASE_EDITORIAL,
-      }}
-      className={`relative flex flex-col ${isRightColumn ? 'md:mt-16' : ''}`}
+    <div
+      className={
+        enableStacking
+          ? `sticky ${index < total - 1 ? 'mb-[10vh]' : ''}`
+          : ''
+      }
+      style={
+        enableStacking
+          ? { top: `calc(5rem + ${index * 16}px)`, zIndex: index + 1 }
+          : undefined
+      }
     >
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-soft hover:shadow-[0_24px_52px_-26px_rgba(216,163,123,0.48)] sm:p-8">
-        {/* Upper content area — ghost watermark sits bottom-right of THIS zone, strictly above the divider */}
-        <div className="relative flex flex-1 flex-col pb-7">
-          {/* Top metadata row */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[11px] tracking-[0.04em] text-ink/65">
-              {paddedId} // {project.category}, {project.domain}
-            </p>
+      <motion.article
+        style={enableStacking ? { scale, transformOrigin: 'top center' } : undefined}
+        className="group relative mx-auto max-w-[1120px] overflow-hidden rounded-[28px] border border-bg/20 bg-bg text-ink shadow-[0_32px_70px_-34px_rgba(20,28,31,0.68)] transition-colors duration-300 hover:border-soft will-change-transform"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Top / Full-width Browser-Frame Screenshot */}
+          <div className="border-b border-border bg-card lg:col-span-12">
+            {/* Browser chrome */}
+            <div className="flex h-8 items-center justify-between gap-3 border-b border-border px-4">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-accent/55" />
+                <span className="h-2.5 w-2.5 rounded-full bg-soft" />
+                <span className="h-2.5 w-2.5 rounded-full bg-ink/25" />
+              </div>
 
-            <div className="flex items-center gap-2">
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} source code on GitHub`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-ink transition-colors duration-300 hover:border-accent hover:bg-soft-pill hover:text-accent"
-                >
-                  <GitHubIcon />
-                </a>
-              )}
+              <span className="truncate font-mono text-[10px] tracking-[0.06em] text-ink/60">
+                {project.previewUrl || project.title.toLowerCase()}
+              </span>
 
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-soft-pill px-3.5 py-1.5 font-sans text-xs font-medium text-ink transition-colors duration-300 hover:border-accent hover:bg-soft-hover"
-                >
-                  {project.liveLabel === 'Demo' && (
-                    <span aria-hidden="true" className="text-[10px]">
-                      ▸
-                    </span>
-                  )}
-                  <span>{project.liveLabel || 'Live'}</span>
-                  <span aria-hidden="true" className="font-mono text-[11px]">
-                    ↗
-                  </span>
-                </a>
+              <span className="w-10 text-right font-mono text-[10px] text-accent">
+                {paddedId}
+              </span>
+            </div>
+
+            {/* Screenshot container */}
+            <div className="relative h-[190px] w-full overflow-hidden bg-card sm:h-[230px] lg:h-[250px] xl:h-[275px]">
+              {!imgError && project.image ? (
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setImgError(true)}
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                />
               ) : (
-                <span className="inline-flex items-center rounded-full border border-border bg-soft-pill px-3.5 py-1.5 font-mono text-[11px] font-medium text-ink">
-                  {project.badge}
-                </span>
+                <div className="flex h-full w-full flex-col items-center justify-center gap-2 p-6 text-center">
+                  <span className="font-display text-3xl italic text-ink/70">
+                    {project.title}
+                  </span>
+                  <span className="font-mono text-[11px] text-accent">
+                    Screenshot placeholder · {project.image}
+                  </span>
+                </div>
               )}
             </div>
           </div>
 
-          {/* Title & subtitle */}
-          <div className="relative z-10 mt-6">
-            <h3 className="font-sans text-[1.45rem] font-bold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[1.6rem]">
-              {project.title}
-            </h3>
-            <p className="mt-1.5 font-mono text-[11px] leading-snug text-ink/65">
-              {project.subtitle}
-            </p>
-          </div>
+          {/* Card Content Body */}
+          <div className="relative flex flex-col p-5 sm:p-7 lg:col-span-12 lg:p-8">
+            {/* Upper content area — ghost watermark sits bottom-right strictly ABOVE divider */}
+            <div className="relative pb-6">
+              {/* Top metadata row */}
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                <p className="font-mono text-[11px] tracking-[0.04em] text-accent">
+                  {paddedId} // {project.category}, {project.domain}
+                </p>
 
-          {/* Description */}
-          <p className="relative z-10 mt-5 font-sans text-[14.5px] leading-[1.68] text-ink/85 sm:text-[15px]">
-            {project.description}
-          </p>
+                <div className="flex items-center gap-2">
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} source code on GitHub`}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-ink transition-colors duration-300 hover:border-accent hover:bg-soft-pill hover:text-accent"
+                    >
+                      <GitHubIcon />
+                    </a>
+                  )}
 
-          {/* Highlight chip pushed cleanly toward the bottom of the upper zone */}
-          <div className="relative z-10 mt-auto pt-6 pr-20 sm:pr-24">
-            <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-soft-pill px-3 py-1.5 font-mono text-[11px] font-medium text-ink">
-              <span aria-hidden="true" className="text-accent">
-                ★
-              </span>
-              <span>{project.highlight}</span>
-            </span>
-          </div>
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-soft-pill px-3.5 py-1.5 font-sans text-xs font-medium text-ink transition-colors duration-300 hover:border-accent hover:bg-soft-hover"
+                    >
+                      {project.liveLabel === 'Demo' && (
+                        <span aria-hidden="true" className="text-[10px]">
+                          ▸
+                        </span>
+                      )}
+                      <span>{project.liveLabel || 'Live'}</span>
+                      <span aria-hidden="true" className="font-mono text-[11px]">
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center rounded-full border border-border bg-soft-pill px-3.5 py-1.5 font-mono text-[11px] font-medium text-ink">
+                      {project.badge}
+                    </span>
+                  )}
+                </div>
+              </div>
 
-          {/* Faint ghost watermark anchored bottom-right ABOVE the divider */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-1 right-0 z-0 select-none font-sans text-[4.4rem] font-bold leading-none tracking-[-0.05em] text-ink/[0.07] transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:-translate-y-1 sm:text-[5.25rem]"
-          >
-            {paddedId}
-          </span>
-        </div>
+              {/* Title & Description layout */}
+              <div className="relative z-10 mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start lg:gap-8">
+                <div className="lg:col-span-4">
+                  <h3 className="font-sans text-[1.4rem] font-bold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[1.58rem]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1.5 font-mono text-[11px] leading-snug text-ink/65">
+                    {project.subtitle}
+                  </p>
+                </div>
 
-        {/* Hairline divider & tech-stack pills (always completely clear of watermark) */}
-        <div className="relative z-10 border-t border-border pt-5">
-          <ul
-            aria-label={`${project.title} tech stack`}
-            className="flex flex-wrap gap-2"
-          >
-            {project.stack.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-full border border-border bg-bg/35 px-2.5 py-1 font-mono text-[11px] text-ink/85"
+                <div className="lg:col-span-8">
+                  <p className="font-sans text-[14px] leading-[1.65] text-ink/85 sm:text-[14.5px]">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-4 pr-20 sm:pr-24">
+                    <span className="inline-flex items-center gap-2 rounded-lg border border-border bg-soft-pill px-3 py-1.5 font-mono text-[11px] font-medium text-ink">
+                      <span aria-hidden="true" className="text-accent">
+                        ★
+                      </span>
+                      <span>{project.highlight}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Very faint ghost watermark anchored bottom-right strictly ABOVE divider */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-1 right-0 z-0 select-none font-sans text-[4rem] font-bold leading-none tracking-[-0.05em] text-ink/[0.06] sm:text-[5rem]"
               >
-                {tech}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </article>
+                {paddedId}
+              </span>
+            </div>
 
-      {/* Thin vertical connector line between stacked row cards on desktop */}
-      {hasConnectorBelow && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden h-12 w-px self-center bg-border md:block"
-        />
-      )}
-    </motion.div>
+            {/* Thin divider + stack pills (completely clear of watermark) */}
+            <div className="relative z-10 border-t border-border pt-4">
+              <ul
+                aria-label={`${project.title} tech stack`}
+                className="flex flex-wrap gap-2"
+              >
+                {project.stack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[11px] text-ink/85 transition-colors duration-300 hover:border-soft hover:bg-soft-pill"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </motion.article>
+    </div>
   );
 }

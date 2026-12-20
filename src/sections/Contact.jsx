@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/profile';
-import { SectionHeading } from '../components/SectionHeading';
 import { MagneticButton } from '../components/MagneticButton';
 import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
 
@@ -33,9 +32,11 @@ function validateForm(values) {
 }
 
 /**
- * Section 04 — Contact
- * Real Web3Forms submission using VITE_WEB3FORMS_KEY from .env (never hardcoded).
- * Includes client-side validation, hidden honeypot checkbox, and loading / success / error states.
+ * Section 04 — Contact (Dark --ink band)
+ * - Huge Cormorant Garamond statement: "Let's build something."
+ * - Email / LinkedIn / GitHub / Resume rendered as crisp pill links
+ * - Web3Forms contact form housed inside a --bg rounded-[28px] card
+ *   reading VITE_WEB3FORMS_KEY from .env (never hardcoded)
  */
 export function Contact() {
   const prefersReduced = usePrefersReducedMotion();
@@ -62,7 +63,7 @@ export function Contact() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // Silent drop if hidden honeypot is filled by a bot
+    // Silent drop if hidden honeypot is checked by a bot
     if (values.botcheck) {
       setStatus('success');
       setFeedback('Message received. Thank you for reaching out.');
@@ -127,241 +128,245 @@ export function Contact() {
   const reveal = (delay = 0) => ({
     initial: prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.15 },
-    transition: { duration: prefersReduced ? 0 : 0.72, delay: prefersReduced ? 0 : delay, ease: EASE_EDITORIAL },
+    viewport: { once: true, amount: 0.12 },
+    transition: {
+      duration: prefersReduced ? 0 : 0.72,
+      delay: prefersReduced ? 0 : delay,
+      ease: EASE_EDITORIAL,
+    },
   });
 
   const inputBaseClass =
-    'mt-2 w-full rounded-xl border border-border bg-card px-4 py-3 font-sans text-sm text-ink placeholder:text-ink/45 transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25';
+    'mt-2 w-full rounded-2xl border border-border bg-card px-4 py-3 font-sans text-sm text-ink placeholder:text-ink/45 transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25';
+
+  const pillClass =
+    'inline-flex items-center gap-2 rounded-full border border-bg/20 bg-bg/5 px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.04em] text-bg transition-colors duration-300 hover:border-soft hover:bg-soft hover:text-ink';
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-[1440px] border-t border-border px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32"
+      className="w-full bg-ink text-bg"
     >
-      <SectionHeading
-        headingId="contact-heading"
-        number="04"
-        title="Get in"
-        italicWord="touch"
-        description="Open to ML and MLOps internships, collaborative builds, or conversations about interesting problems."
-      />
+      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+        {/* Section index rule */}
+        <div className="mb-8 flex items-center gap-4">
+          <span className="font-mono text-xs font-medium tracking-[0.16em] text-soft">
+            04
+          </span>
+          <span aria-hidden="true" className="h-px flex-1 bg-bg/20" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-bg/70">
+            Contact
+          </span>
+        </div>
 
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Left: Direct links & Resume */}
-        <motion.div {...reveal(0.05)} className="flex flex-col justify-between gap-10 lg:col-span-5">
-          <div className="divide-y divide-border border-y border-border">
-            <div className="py-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-                Email
-              </p>
-              <a
-                href={`mailto:${profile.email}`}
-                className="editorial-link mt-1.5 font-sans text-base font-medium text-ink transition-colors hover:text-accent sm:text-lg"
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* Left: Huge serif line + pill links */}
+          <motion.div {...reveal(0.04)} className="flex flex-col gap-9 lg:col-span-6">
+            <div>
+              <h2
+                id="contact-heading"
+                className="font-display text-[clamp(3.3rem,7.2vw,6.2rem)] font-normal leading-[0.94] tracking-[-0.025em] text-bg"
               >
-                {profile.email}
-              </a>
+                Let&rsquo;s build
+                <span className="block italic text-soft">
+                  something
+                  <span aria-hidden="true" className="ml-[-0.03em] not-italic text-[0.65em] text-bg">
+                    .
+                  </span>
+                </span>
+              </h2>
+
+              <p className="mt-6 max-w-md font-sans text-base leading-relaxed text-bg/80">
+                Open to ML and MLOps internships, collaborative builds, or conversations about interesting problems.
+              </p>
             </div>
 
-            <div className="py-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-                LinkedIn
-              </p>
+            {/* Email / LinkedIn / GitHub / Resume pill links */}
+            <div className="flex flex-wrap gap-3">
+              <a href={`mailto:${profile.email}`} className={pillClass}>
+                <span>{profile.email}</span>
+              </a>
+
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link mt-1.5 font-sans text-base font-medium text-ink transition-colors hover:text-accent"
+                className={pillClass}
               >
-                {profile.linkedinLabel} ↗
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
               </a>
-            </div>
 
-            <div className="py-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-                GitHub
-              </p>
               <a
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link mt-1.5 font-sans text-base font-medium text-ink transition-colors hover:text-accent"
+                className={pillClass}
               >
-                {profile.githubLabel} ↗
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
               </a>
-            </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <MagneticButton strength={0.16}>
               <a
                 href={profile.resumeUrl}
                 download
-                className="inline-flex items-center gap-2.5 rounded-full border border-ink/25 bg-soft-pill px-6 py-3 font-sans text-sm font-medium text-ink transition-colors duration-300 hover:border-accent hover:bg-soft-hover"
+                className="inline-flex items-center gap-2 rounded-full border border-soft bg-soft px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.04em] text-ink transition-colors duration-300 hover:bg-bg"
               >
-                Download Resume
-                <span aria-hidden="true" className="font-mono text-xs">
-                  ↓
-                </span>
+                <span>Download Resume</span>
+                <span aria-hidden="true">↓</span>
               </a>
-            </MagneticButton>
-
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 font-mono text-[11px] text-ink/85">
-              <span aria-hidden="true" className="status-dot h-1.5 w-1.5 rounded-full bg-accent" />
-              Open to internships
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Right: Web3Forms contact form */}
-        <motion.div {...reveal(0.12)} className="lg:col-span-7">
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="rounded-[24px] border border-border bg-card p-6 shadow-[var(--shadow-card)] sm:p-8 lg:p-10"
-          >
-            {/* Hidden spam honeypot field */}
-            <input
-              type="checkbox"
-              name="botcheck"
-              checked={values.botcheck}
-              onChange={handleChange}
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              className="hidden"
-            />
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent"
-                >
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  value={values.name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                  className={`${inputBaseClass} ${errors.name ? 'border-accent' : ''}`}
-                  required
-                />
-                {errors.name && (
-                  <p id="contact-name-error" className="mt-1.5 font-mono text-[11px] text-accent">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent"
-                >
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  value={values.email}
-                  onChange={handleChange}
-                  placeholder="you@example.com"
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                  className={`${inputBaseClass} ${errors.email ? 'border-accent' : ''}`}
-                  required
-                />
-                {errors.email && (
-                  <p id="contact-email-error" className="mt-1.5 font-mono text-[11px] text-accent">
-                    {errors.email}
-                  </p>
-                )}
-              </div>
             </div>
+          </motion.div>
 
-            <div className="mt-6">
-              <label
-                htmlFor="contact-message"
-                className="block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent"
-              >
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={5}
-                value={values.message}
+          {/* Right: Web3Forms contact form on a --bg card */}
+          <motion.div {...reveal(0.12)} className="lg:col-span-6">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="rounded-[28px] border border-bg/20 bg-bg p-6 text-ink shadow-[0_32px_70px_-34px_rgba(20,28,31,0.6)] sm:p-8 lg:p-9"
+            >
+              {/* Hidden spam honeypot field */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={values.botcheck}
                 onChange={handleChange}
-                placeholder="Tell me about the role, project, or idea..."
-                aria-invalid={Boolean(errors.message)}
-                aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                className={`${inputBaseClass} resize-y ${errors.message ? 'border-accent' : ''}`}
-                required
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
               />
-              {errors.message && (
-                <p id="contact-message-error" className="mt-1.5 font-mono text-[11px] text-accent">
-                  {errors.message}
-                </p>
-              )}
-            </div>
 
-            {/* Submit & feedback states */}
-            <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <MagneticButton>
-                <button
-                  type="submit"
-                  disabled={status === 'submitting'}
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 font-sans text-sm font-medium text-bg transition-colors duration-300 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-65"
-                >
-                  {status === 'submitting' ? (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-bg/35 border-t-bg"
-                      />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      Send Message
-                      <span aria-hidden="true" className="text-soft">
-                        →
-                      </span>
-                    </>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    value={values.name}
+                    onChange={handleChange}
+                    placeholder="Your name"
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                    className={`${inputBaseClass} ${errors.name ? 'border-accent' : ''}`}
+                    required
+                  />
+                  {errors.name && (
+                    <p id="contact-name-error" className="mt-1.5 font-mono text-[11px] text-accent">
+                      {errors.name}
+                    </p>
                   )}
-                </button>
-              </MagneticButton>
+                </div>
 
-              <p className="font-mono text-[11px] text-ink/60">
-                Delivered via Web3Forms
-              </p>
-            </div>
-
-            {feedback && (
-              <div
-                role={status === 'error' ? 'alert' : 'status'}
-                aria-live="polite"
-                className={`mt-6 rounded-xl border px-4 py-3 font-sans text-sm ${
-                  status === 'success'
-                    ? 'border-ink/20 bg-soft-pill text-ink'
-                    : 'border-accent/50 bg-bg text-accent'
-                }`}
-              >
-                {feedback}
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    value={values.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                    className={`${inputBaseClass} ${errors.email ? 'border-accent' : ''}`}
+                    required
+                  />
+                  {errors.email && (
+                    <p id="contact-email-error" className="mt-1.5 font-mono text-[11px] text-accent">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
               </div>
-            )}
-          </form>
-        </motion.div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  value={values.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about the role, project, or idea..."
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  className={`${inputBaseClass} resize-y ${errors.message ? 'border-accent' : ''}`}
+                  required
+                />
+                {errors.message && (
+                  <p id="contact-message-error" className="mt-1.5 font-mono text-[11px] text-accent">
+                    {errors.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <MagneticButton>
+                  <button
+                    type="submit"
+                    disabled={status === 'submitting'}
+                    className="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink px-7 py-3 font-sans text-sm font-medium text-bg transition-colors duration-300 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-65"
+                  >
+                    {status === 'submitting' ? (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-bg/35 border-t-bg"
+                        />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <span aria-hidden="true" className="text-soft">
+                          →
+                        </span>
+                      </>
+                    )}
+                  </button>
+                </MagneticButton>
+
+                <p className="font-mono text-[11px] text-ink/60">
+                  Delivered via Web3Forms
+                </p>
+              </div>
+
+              {feedback && (
+                <div
+                  role={status === 'error' ? 'alert' : 'status'}
+                  aria-live="polite"
+                  className={`mt-6 rounded-2xl border px-4 py-3 font-sans text-sm ${
+                    status === 'success'
+                      ? 'border-ink/20 bg-soft-pill text-ink'
+                      : 'border-accent/50 bg-card text-accent'
+                  }`}
+                >
+                  {feedback}
+                </div>
+              )}
+            </form>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

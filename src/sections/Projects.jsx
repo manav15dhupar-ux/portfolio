@@ -1,36 +1,73 @@
+import { useEffect, useRef, useState } from 'react';
+import { useScroll } from 'framer-motion';
 import { projects } from '../data/projects';
 import { SectionHeading } from '../components/SectionHeading';
 import { ProjectCard } from '../components/ProjectCard';
+import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
 
 /**
- * Section 02 — Projects
- * Staggered 2-column grid on desktop with vertical connector lines between rows.
- * Renders strictly from src/data/projects.js.
+ * Section 02 — Projects (Dark --ink band)
+ * Sticky stacking cards on desktop (>= 1024px) with subtle scroll-linked scale down.
+ * Automatically falls back to a clean normal list on mobile & prefers-reduced-motion.
  */
 export function Projects() {
+  const prefersReduced = usePrefersReducedMotion();
+  const stackRef = useRef(null);
+  const [isDesktop, setIsDesktop] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(min-width: 1024px)').matches;
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  const enableStacking = isDesktop && !prefersReduced;
+
+  const { scrollYProgress } = useScroll({
+    target: stackRef,
+    offset: ['start start', 'end end'],
+  });
+
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="mx-auto max-w-[1440px] border-t border-border px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32"
+      className="w-full bg-ink text-bg"
     >
-      <SectionHeading
-        headingId="projects-heading"
-        number="02"
-        title="Selected"
-        italicWord="projects"
-        description="Applied tools and prototypes built end-to-end — focused on transparent logic, clean architecture, and shipping working software."
-      />
+      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+        <SectionHeading
+          headingId="projects-heading"
+          number="02"
+          title="Selected"
+          italicWord="projects"
+          tone="dark"
+          description="Applied tools and prototypes built end-to-end — focused on transparent logic, clean architecture, and shipping working software."
+        />
 
-      <div className="relative grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-8 md:gap-y-0 lg:gap-x-10">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            index={index}
-            total={projects.length}
-          />
-        ))}
+        <div
+          ref={stackRef}
+          className={
+            enableStacking
+              ? 'relative pb-12'
+              : 'relative flex flex-col gap-8'
+          }
+        >
+          {projects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              total={projects.length}
+              progress={scrollYProgress}
+              enableStacking={enableStacking}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

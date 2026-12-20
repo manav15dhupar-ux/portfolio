@@ -6,10 +6,16 @@ export const profile = {
   role: 'Aspiring ML & MLOps engineer',
   status: 'open to internships',
   tagline: 'Learning ML by building it, and shipping every model I build.',
+  statement: 'Second-year CS student building ML systems that actually ship.',
   subline: 'Aspiring ML & MLOps engineer · Open to internships',
+  proofTiles: [
+    { value: '100K', label: 'resumes ranked' },
+    { value: '4', label: 'projects shipped' },
+    { value: '2', label: 'live demos' },
+  ],
   bio: [
     'I’m a second-year Computer Science and IT student exploring classical machine learning and data analysis with Python, NumPy, Pandas, and Matplotlib.',
-    'I’m interested in machine learning, networking, and competitive programming, and built a hackathon project that ranks candidates against a job description with explainable scoring.',
+    'I’m interested in machine learning, networking, and competitive programming, and built a hackathon project that ranks 100,000 resumes against a job description.',
     'I’m learning Linux, cloud technologies, and machine learning algorithms, and hope to build useful projects that make a positive impact.',
   ],
   email: 'manavdhupar006@gmail.com',
@@ -21,6 +27,7 @@ export const profile = {
   photoUrl: '/manav.jpg',
   resumeUrl: '/Manav_Dhupar_Resume.pdf',
   location: 'Pune, India',
+  shortLocation: 'Pune',
   education: [
     {
       institution: 'Ajeenkya D Y Patil University',

@@ -41,7 +41,7 @@ export function Hero({ onNavigate }) {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative mx-auto max-w-[1440px] px-5 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:px-12 lg:pb-14 lg:pt-8"
+      className="relative mx-auto max-w-[1440px] px-5 pb-9 pt-5 sm:px-8 sm:pb-12 sm:pt-6 lg:px-12 lg:pb-10 lg:pt-6"
     >
       <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-0">
         {/* Arch Portrait — above name on mobile, right side behind overlapping name on desktop */}

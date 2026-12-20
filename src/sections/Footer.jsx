@@ -9,7 +9,7 @@ export function Footer({ onNavigate }) {
 
   return (
     <footer className="bg-bg text-ink">
-      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-14 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
+      <div className="mx-auto max-w-[1440px] px-5 pb-8 pt-10 sm:px-8 sm:pt-14 lg:px-12 lg:pt-16">
         {/* Giant display wordmark across full width */}
         <p
           aria-hidden="true"

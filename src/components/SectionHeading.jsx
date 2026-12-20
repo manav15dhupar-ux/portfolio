@@ -24,7 +24,7 @@ export function SectionHeading({
   const descClass = isDark ? 'text-bg/80' : 'text-ink/80';
 
   return (
-    <div className="mb-10 sm:mb-12">
+    <div className="mb-8 sm:mb-10">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex items-baseline gap-4">
           <span

@@ -39,7 +39,7 @@ export function Projects() {
       aria-labelledby="projects-heading"
       className="w-full bg-ink text-bg"
     >
-      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <SectionHeading
           headingId="projects-heading"
           number="02"

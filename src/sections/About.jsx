@@ -35,7 +35,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32"
+      className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
       <SectionHeading
         headingId="about-heading"
@@ -78,17 +78,13 @@ export function About() {
         {/* Tile 3: Full bio tile */}
         <motion.div
           {...reveal(0.14)}
-          className="flex flex-col justify-center rounded-[28px] bg-card p-8 sm:p-10 lg:col-span-8"
+          className="flex flex-col justify-center rounded-[28px] bg-card p-8 sm:p-10 lg:col-span-8 lg:p-11"
         >
           <div className="max-w-3xl space-y-4">
             {profile.bio.map((paragraph, idx) => (
               <p
                 key={idx}
-                className={
-                  idx === 0
-                    ? 'font-sans text-base leading-[1.7] text-ink sm:text-lg'
-                    : 'font-sans text-[15px] leading-[1.7] text-ink/85 sm:text-base'
-                }
+                className="font-sans text-[17.5px] leading-[1.68] text-ink/90 sm:text-[18px]"
               >
                 {paragraph}
               </p>

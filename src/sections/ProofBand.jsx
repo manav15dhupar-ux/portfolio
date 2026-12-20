@@ -10,7 +10,7 @@ export function ProofBand() {
       aria-label="Key highlights"
       className="w-full bg-soft text-ink"
     >
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-11 sm:grid-cols-3 sm:gap-6 sm:px-8 sm:py-14 lg:px-12">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-5 py-8 sm:grid-cols-3 sm:gap-6 sm:px-8 sm:py-10 lg:px-12">
         {profile.proofTiles.map((tile) => (
           <div
             key={tile.label}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/profile';
 import { MagneticButton } from '../components/MagneticButton';
@@ -6,6 +6,99 @@ import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
 
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const IST_OFFSET_MINUTES = 330; // UTC+5:30
+
+function getPuneClockData() {
+  const now = new Date();
+  const timeStr = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(now);
+
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).formatToParts(now);
+
+  const weekday = dateParts.find((p) => p.type === 'weekday')?.value || '';
+  const day = dateParts.find((p) => p.type === 'day')?.value || '';
+  const month = dateParts.find((p) => p.type === 'month')?.value || '';
+
+  // Compute visitor offset difference relative to IST (UTC+5:30)
+  let offsetNote = null;
+  const rawTzOffset = now.getTimezoneOffset();
+  if (Number.isFinite(rawTzOffset)) {
+    const visitorOffsetMinutes = -rawTzOffset;
+    const diff = visitorOffsetMinutes - IST_OFFSET_MINUTES;
+    if (diff === 0) {
+      offsetNote = 'Same time zone as me';
+    } else {
+      const absDiff = Math.abs(diff);
+      const hours = Math.floor(absDiff / 60);
+      const minutes = absDiff % 60;
+      const parts = [];
+      if (hours > 0) parts.push(`${hours}h`);
+      if (minutes > 0) parts.push(`${minutes}m`);
+      const direction = diff > 0 ? 'ahead of' : 'behind';
+      offsetNote = `You're ${parts.join(' ')} ${direction} me`;
+    }
+  }
+
+  return {
+    timeStr,
+    dateStr: `${weekday}, ${day} ${month}`,
+    dateTime: now.toISOString(),
+    offsetNote,
+  };
+}
+
+function LocalTimeChip() {
+  const [clock, setClock] = useState(null);
+
+  useEffect(() => {
+    setClock(getPuneClockData());
+    const intervalId = window.setInterval(() => {
+      setClock(getPuneClockData());
+    }, 30_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  if (!clock) {
+    return (
+      <div
+        aria-hidden="true"
+        className="min-h-[54px] w-full max-w-[340px] rounded-2xl border border-bg/20 bg-soft/15 px-4 py-2.5"
+      />
+    );
+  }
+
+  return (
+    <div className="inline-flex max-w-full flex-col gap-0.5 rounded-2xl border border-bg/20 bg-soft/15 px-4 py-2.5 font-mono text-[11px] leading-snug text-bg">
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+        <span
+          aria-hidden="true"
+          className="h-1.5 w-1.5 shrink-0 rounded-full bg-soft"
+        />
+        <span>Pune, India</span>
+        <span aria-hidden="true" className="text-bg/50">
+          ·
+        </span>
+        <time dateTime={clock.dateTime}>{clock.timeStr} IST</time>
+        <span aria-hidden="true" className="text-bg/50">
+          ·
+        </span>
+        <span>{clock.dateStr}</span>
+      </div>
+      {clock.offsetNote && (
+        <span className="pl-3 text-[10px] text-bg/70">{clock.offsetNote}</span>
+      )}
+    </div>
+  );
+}
 
 function validateForm(values) {
   const errors = {};
@@ -148,10 +241,10 @@ export function Contact() {
       aria-labelledby="contact-heading"
       className="w-full bg-ink text-bg"
     >
-      <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
-          {/* Left: Huge serif line + pill links */}
-          <motion.div {...reveal(0.04)} className="flex flex-col gap-9 lg:col-span-6">
+          {/* Left: Huge serif line + live IST chip + pill links */}
+          <motion.div {...reveal(0.04)} className="flex flex-col items-start gap-7 lg:col-span-6">
             <div>
               <h2
                 id="contact-heading"
@@ -170,6 +263,9 @@ export function Contact() {
                 Open to ML and MLOps internships, collaborative builds, or conversations about interesting problems.
               </p>
             </div>
+
+            {/* Live IST clock chip (no aria-live so screen readers aren't interrupted) */}
+            <LocalTimeChip />
 
             {/* Email / LinkedIn / GitHub / Resume pill links */}
             <div className="flex flex-wrap gap-3">

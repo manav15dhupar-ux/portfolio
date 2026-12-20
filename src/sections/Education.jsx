@@ -31,7 +31,7 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32"
+      className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-[4.5rem]"
     >
       <SectionHeading
         headingId="education-heading"

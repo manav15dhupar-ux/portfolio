@@ -92,7 +92,7 @@ Double-check `git status` before pushing to confirm `.env` is ignored.
    - **Value:** your Web3Forms access key
    - **Environments:** Production, Preview, and Development
 5. Click **Deploy**.
-6. Live site URLs (`canonical`, `og:url`, `og:image`, and `twitter:image`) in `index.html` point to `https://manavdhupar.vercel.app` using the `1200×630` PNG at `public/og-image.png`.
+6. Live site URLs (`canonical`, `og:url`, `og:image`, and `twitter:image`) in `index.html` point to `https://manavdhupar.vercel.app` using the `1200×630` PNG at `public/og-image.png`. Regenerate the image with `python3 scripts/generate-og-image.py` (requires Pillow).
 
 ## Pre-Launch Checklist
 

@@ -7,7 +7,7 @@ import { IntroCurtain } from './components/IntroCurtain';
 import { Header } from './components/Header';
 import { MenuOverlay } from './components/MenuOverlay';
 import { Hero } from './sections/Hero';
-import { SkillsMarquee } from './sections/SkillsMarquee';
+import { SkillsOrbit } from './sections/SkillsOrbit';
 import { About } from './sections/About';
 import { Projects } from './sections/Projects';
 import { Education } from './sections/Education';
@@ -20,6 +20,7 @@ export default function App() {
   const lenisRef = useLenis();
   const menuButtonRef = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOrigin, setMenuOrigin] = useState({ x: 0, y: 0 });
   const [activeSection, setActiveSection] = useState('');
 
   // Lock body & Lenis scroll while MENU overlay is open
@@ -87,6 +88,20 @@ export default function App() {
     };
   }, []);
 
+  // Measure MENU button center so the circular clip-path expands from it
+  const handleOpenMenu = useCallback(() => {
+    const rect = menuButtonRef.current?.getBoundingClientRect();
+    if (rect) {
+      setMenuOrigin({
+        x: Math.round(rect.left + rect.width / 2),
+        y: Math.round(rect.top + rect.height / 2),
+      });
+    } else {
+      setMenuOrigin({ x: window.innerWidth - 48, y: 32 });
+    }
+    setMenuOpen(true);
+  }, []);
+
   // Close overlay; return focus to MENU button when requested (CLOSE / ESC)
   const handleCloseMenu = useCallback((restoreFocus = true) => {
     setMenuOpen(false);
@@ -103,7 +118,6 @@ export default function App() {
       if (!href?.startsWith('#')) return;
       event.preventDefault();
 
-      // Always unlock scroll BEFORE scrolling (critical when navigating from MenuOverlay)
       document.body.style.overflow = '';
       lenisRef.current?.start();
 
@@ -152,12 +166,13 @@ export default function App() {
         <Header
           ref={menuButtonRef}
           menuOpen={menuOpen}
-          onOpenMenu={() => setMenuOpen(true)}
+          onOpenMenu={handleOpenMenu}
           onNavigate={handleNavigate}
         />
         <MenuOverlay
           isOpen={menuOpen}
           activeSection={activeSection}
+          origin={menuOrigin}
           onClose={handleCloseMenu}
           onNavigate={handleNavigate}
         />
@@ -165,7 +180,7 @@ export default function App() {
         {/* Complete editorial portfolio */}
         <main>
           <Hero onNavigate={handleNavigate} />
-          <SkillsMarquee />
+          <SkillsOrbit />
           <About />
           <Projects />
           <Education />

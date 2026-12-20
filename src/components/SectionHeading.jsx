@@ -27,7 +27,7 @@ export function SectionHeading({
   return (
     <div className="mb-12 sm:mb-14">
       <div className="mb-5 flex items-center gap-4">
-        <span className={`font-mono text-xs font-medium tracking-[0.16em] ${numberClass}`}>
+        <span className={`font-mono lining-nums text-xs font-medium tracking-[0.16em] ${numberClass}`}>
           {number}
         </span>
         <span aria-hidden="true" className={`h-px flex-1 ${ruleClass}`} />

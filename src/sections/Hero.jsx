@@ -215,7 +215,7 @@ export function Hero({ onNavigate }) {
               key={tile.label}
               className="group flex items-baseline justify-between gap-4 rounded-2xl border border-border bg-card px-5 py-4 transition-[transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-soft sm:flex-col sm:items-start sm:justify-center sm:gap-1 sm:px-6 sm:py-5"
             >
-              <span className="font-display text-[clamp(2.3rem,4vw,3.3rem)] font-medium leading-none tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent">
+              <span className="font-display lining-nums text-[clamp(2.3rem,4vw,3.3rem)] font-medium leading-none tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent">
                 {tile.value}
               </span>
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">

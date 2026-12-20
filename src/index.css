@@ -53,6 +53,11 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
+
+  /* Keep serif numerals aligned on the baseline (no oldstyle drooping digits) */
+  .font-display {
+    font-variant-numeric: lining-nums;
+  }
 }
 
 /* Smooth animated editorial underline on hover */
@@ -112,24 +117,52 @@
   animation: slowSpin 18s linear infinite;
 }
 
-/* Infinite horizontal skills marquee */
-@keyframes marqueeScroll {
+/* Concentric skills orbit (CSS transforms only) */
+@keyframes orbitCW {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: rotate(0deg);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: rotate(360deg);
   }
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 34s linear infinite;
-  will-change: transform;
+@keyframes orbitCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
 }
 
-.marquee-wrapper:hover .marquee-track {
+.orbit-ring-inner {
+  animation: orbitCW 28s linear infinite;
+}
+.orbit-chip-inner {
+  animation: orbitCCW 28s linear infinite;
+}
+
+.orbit-ring-middle {
+  animation: orbitCCW 42s linear infinite;
+}
+.orbit-chip-middle {
+  animation: orbitCW 42s linear infinite;
+}
+
+.orbit-ring-outer {
+  animation: orbitCW 58s linear infinite;
+}
+.orbit-chip-outer {
+  animation: orbitCCW 58s linear infinite;
+}
+
+.orbit-stage:hover .orbit-ring-inner,
+.orbit-stage:hover .orbit-chip-inner,
+.orbit-stage:hover .orbit-ring-middle,
+.orbit-stage:hover .orbit-chip-middle,
+.orbit-stage:hover .orbit-ring-outer,
+.orbit-stage:hover .orbit-chip-outer {
   animation-play-state: paused;
 }
 
@@ -137,7 +170,12 @@
 @media (prefers-reduced-motion: reduce) {
   .status-dot,
   .badge-spin,
-  .marquee-track {
+  .orbit-ring-inner,
+  .orbit-chip-inner,
+  .orbit-ring-middle,
+  .orbit-chip-middle,
+  .orbit-ring-outer,
+  .orbit-chip-outer {
     animation: none;
   }
   .editorial-link::after {

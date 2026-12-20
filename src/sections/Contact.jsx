@@ -151,7 +151,7 @@ export function Contact() {
       <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
         {/* Section index rule */}
         <div className="mb-8 flex items-center gap-4">
-          <span className="font-mono text-xs font-medium tracking-[0.16em] text-soft">
+          <span className="font-mono lining-nums text-xs font-medium tracking-[0.16em] text-soft">
             04
           </span>
           <span aria-hidden="true" className="h-px flex-1 bg-bg/20" />

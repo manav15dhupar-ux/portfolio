@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/profile';
-import { skillGroups } from '../data/skills';
 import { SectionHeading } from '../components/SectionHeading';
 import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
 
@@ -10,10 +9,9 @@ const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 /**
  * Section 01 — About (Editorial Bento Grid)
  * - Statement tile (serif)
- * - Photo tile (/manav.jpg with graceful fallback)
+ * - Photo tile (/manav.jpg with warm --soft 10% multiply tint)
  * - Dark --ink facts tile (Based in Pune / Graduating 2029 / Focus ML + MLOps)
  * - Full bio tile
- * - Full-width grouped skills tile (ML / MLOps / Tools)
  */
 export function About() {
   const prefersReduced = usePrefersReducedMotion();
@@ -91,7 +89,7 @@ export function About() {
                   <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-bg/65">
                     {fact.label}
                   </dt>
-                  <dd className="mt-1 font-display text-[1.75rem] font-normal leading-none tracking-[-0.015em] text-bg">
+                  <dd className="mt-1 font-display lining-nums text-[1.75rem] font-normal leading-none tracking-[-0.015em] text-bg">
                     {fact.value}
                   </dd>
                 </div>
@@ -120,21 +118,27 @@ export function About() {
           </motion.div>
         </div>
 
-        {/* Right: Portrait tile stretched cleanly to match left cluster */}
+        {/* Right: Portrait tile with subtle warm --soft multiply tint */}
         <motion.figure
           {...reveal(0.08)}
           className="relative overflow-hidden rounded-[28px] border border-border bg-card shadow-[var(--shadow-card)] lg:col-span-5"
         >
-          <div className="relative h-full min-h-[380px] w-full overflow-hidden sm:min-h-[460px] lg:min-h-full">
+          <div className="relative h-full min-h-[380px] w-full overflow-hidden rounded-[28px] sm:min-h-[460px] lg:min-h-full">
             {!imgError ? (
-              <img
-                src={profile.photoUrl}
-                alt={`Portrait of ${profile.name}`}
-                loading="lazy"
-                decoding="async"
-                onError={() => setImgError(true)}
-                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.02]"
-              />
+              <>
+                <img
+                  src={profile.photoUrl}
+                  alt={`Portrait of ${profile.name}`}
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setImgError(true)}
+                  className="h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.02]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-soft/10 mix-blend-multiply"
+                />
+              </>
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-between p-8 text-center">
                 <div className="flex w-full items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
@@ -161,54 +165,6 @@ export function About() {
             )}
           </div>
         </motion.figure>
-
-        {/* Bottom full-width tile: Skills grouped ML / MLOps / Tools */}
-        <motion.div
-          {...reveal(0.18)}
-          className="rounded-[28px] border border-border bg-card p-7 transition-colors duration-300 hover:border-soft sm:p-9 lg:col-span-12"
-        >
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-            <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
-              Stack &amp; Skills
-            </h3>
-            <span className="font-mono text-[11px] text-ink/60">
-              ML · MLOps · Tools
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-border">
-            {skillGroups.map((group, idx) => (
-              <div
-                key={group.id}
-                className={
-                  idx === 0
-                    ? 'md:pr-8'
-                    : idx === 1
-                      ? 'md:px-8'
-                      : 'md:pl-8'
-                }
-              >
-                <h4 className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink">
-                  {group.title}
-                </h4>
-
-                <ul
-                  aria-label={`${group.title} skills`}
-                  className="flex flex-wrap gap-2"
-                >
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-full border border-border bg-bg/45 px-3 py-1.5 font-mono text-[11px] text-ink transition-colors duration-300 hover:border-soft hover:bg-soft-pill"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

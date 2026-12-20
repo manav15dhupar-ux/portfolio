@@ -182,7 +182,7 @@ export function ProjectCard({
               {/* Very faint ghost watermark anchored bottom-right strictly ABOVE divider */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-1 right-0 z-0 select-none font-sans text-[4rem] font-bold leading-none tracking-[-0.05em] text-ink/[0.06] sm:text-[5rem]"
+                className="pointer-events-none absolute bottom-1 right-0 z-0 select-none font-sans lining-nums text-[4rem] font-bold leading-none tracking-[-0.05em] text-ink/[0.06] sm:text-[5rem]"
               >
                 {paddedId}
               </span>

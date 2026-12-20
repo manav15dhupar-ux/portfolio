@@ -8,9 +8,9 @@ const CURRENTLY_LEARNING = ['Classical ML', 'Linux', 'Cloud basics', 'Docker'];
 
 /**
  * Section 03 — Education
- * Two equal-height editorial cards:
+ * Two equal-height editorial cards with minimal decoration:
  * - Left: current degree & university
- * - Right: "Currently learning" card in the same style
+ * - Right: "Currently learning" card
  */
 export function Education() {
   const prefersReduced = usePrefersReducedMotion();
@@ -43,19 +43,19 @@ export function Education() {
         {/* Left: Education card */}
         <motion.article
           {...reveal(0.04)}
-          className="flex h-full flex-col justify-between gap-8 rounded-[28px] border border-border bg-card p-7 transition-colors duration-300 hover:border-soft sm:p-9"
+          className="flex h-full flex-col justify-between gap-7 rounded-[28px] bg-card p-8 sm:p-10"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-accent">
+            <p className="font-sans text-xs font-medium text-accent">
               Expected Graduation
             </p>
-            <span className="inline-flex items-center rounded-full border border-border bg-soft-pill px-3.5 py-1 font-mono text-[11px] font-medium text-ink">
+            <span className="inline-flex items-center rounded-full bg-soft-pill px-3.5 py-1 font-sans text-xs font-medium text-ink">
               {entry.location}
             </span>
           </div>
 
           <div>
-            <p className="font-display lining-nums text-[clamp(2.5rem,4vw,3.4rem)] font-normal leading-none tracking-[-0.02em] text-ink">
+            <p className="font-display lining-nums text-[clamp(2.8rem,4.5vw,3.9rem)] font-normal leading-none tracking-[-0.02em] text-ink">
               {entry.expectedGraduation}
             </p>
             <h3 className="mt-4 font-sans text-xl font-bold leading-snug tracking-[-0.015em] text-ink sm:text-[1.4rem]">
@@ -70,17 +70,14 @@ export function Education() {
         {/* Right: Currently learning card */}
         <motion.article
           {...reveal(0.1)}
-          className="flex h-full flex-col justify-between gap-8 rounded-[28px] border border-border bg-card p-7 transition-colors duration-300 hover:border-soft sm:p-9"
+          className="flex h-full flex-col justify-between gap-7 rounded-[28px] bg-card p-8 sm:p-10"
         >
-          <div className="flex items-center justify-between gap-3">
-            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-accent">
-              Currently learning
-            </p>
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-soft" />
-          </div>
+          <p className="font-sans text-xs font-medium text-accent">
+            Currently learning
+          </p>
 
           <div>
-            <h3 className="font-display text-[clamp(2rem,3.4vw,2.7rem)] font-normal leading-[1.08] tracking-[-0.02em] text-ink">
+            <h3 className="font-display text-[clamp(2.2rem,3.6vw,3rem)] font-normal leading-[1.06] tracking-[-0.02em] text-ink">
               Building depth <span className="italic text-accent">right now.</span>
             </h3>
 
@@ -91,7 +88,7 @@ export function Education() {
               {CURRENTLY_LEARNING.map((topic) => (
                 <li
                   key={topic}
-                  className="rounded-full border border-border bg-soft-pill px-4 py-1.5 font-mono text-xs font-medium text-ink transition-colors duration-300 hover:border-soft hover:bg-soft-hover"
+                  className="rounded-full bg-soft-pill px-4 py-1.5 font-sans text-xs font-medium text-ink transition-colors duration-300 hover:bg-soft-hover"
                 >
                   {topic}
                 </li>

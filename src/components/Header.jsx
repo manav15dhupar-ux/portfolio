@@ -3,15 +3,14 @@ import { profile } from '../data/profile';
 
 /**
  * Editorial top bar:
- * Left: geometric monogram | Center: name | Right: MENU trigger
- * Solid --bg background with zero backdrop-filter blur artifacts.
+ * Left: geometric monogram | Center: name | Right: Menu trigger
  */
 export const Header = forwardRef(function Header(
   { menuOpen, onOpenMenu, onNavigate },
   menuButtonRef
 ) {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-bg">
+    <header className="sticky top-0 z-40 w-full bg-bg">
       <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-3 items-center px-5 sm:px-8 lg:px-12">
         {/* Left: Monogram */}
         <a
@@ -22,7 +21,7 @@ export const Header = forwardRef(function Header(
         >
           <span
             aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-ink/20 bg-ink text-bg"
+            className="flex h-8 w-8 items-center justify-center rounded-md bg-ink text-bg"
           >
             <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
               <path
@@ -46,14 +45,14 @@ export const Header = forwardRef(function Header(
           {profile.name}
         </a>
 
-        {/* Right: MENU trigger */}
+        {/* Right: Menu trigger */}
         <button
           ref={menuButtonRef}
           type="button"
           onClick={onOpenMenu}
           aria-expanded={menuOpen}
           aria-controls="site-menu-overlay"
-          className="editorial-link justify-self-end font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink transition-colors duration-300 hover:text-accent sm:text-xs"
+          className="editorial-link justify-self-end font-sans text-sm font-medium text-ink transition-colors duration-300 hover:text-accent"
         >
           Menu
         </button>

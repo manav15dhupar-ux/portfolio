@@ -140,7 +140,7 @@ export function Contact() {
     'mt-2 w-full rounded-2xl border border-border bg-card px-4 py-3 font-sans text-sm text-ink placeholder:text-ink/45 transition-colors duration-300 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25';
 
   const pillClass =
-    'inline-flex items-center gap-2 rounded-full border border-bg/20 bg-bg/5 px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.04em] text-bg transition-colors duration-300 hover:border-soft hover:bg-soft hover:text-ink';
+    'inline-flex items-center gap-2 rounded-full border border-bg/20 bg-bg/5 px-4 py-2.5 font-sans text-xs font-medium text-bg transition-colors duration-300 hover:border-soft hover:bg-soft hover:text-ink';
 
   return (
     <section
@@ -149,17 +149,6 @@ export function Contact() {
       className="w-full bg-ink text-bg"
     >
       <div className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-        {/* Section index rule */}
-        <div className="mb-8 flex items-center gap-4">
-          <span className="font-mono lining-nums text-xs font-medium tracking-[0.16em] text-soft">
-            04
-          </span>
-          <span aria-hidden="true" className="h-px flex-1 bg-bg/20" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-bg/70">
-            Contact
-          </span>
-        </div>
-
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
           {/* Left: Huge serif line + pill links */}
           <motion.div {...reveal(0.04)} className="flex flex-col gap-9 lg:col-span-6">
@@ -211,7 +200,7 @@ export function Contact() {
               <a
                 href={profile.resumeUrl}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-soft bg-soft px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.04em] text-ink transition-colors duration-300 hover:bg-bg"
+                className="inline-flex items-center gap-2 rounded-full border border-soft bg-soft px-4 py-2.5 font-sans text-xs font-medium text-ink transition-colors duration-300 hover:bg-bg"
               >
                 <span>Download Resume</span>
                 <span aria-hidden="true">↓</span>
@@ -346,7 +335,7 @@ export function Contact() {
                   </button>
                 </MagneticButton>
 
-                <p className="font-mono text-[11px] text-ink/60">
+                <p className="font-sans text-xs text-ink/60">
                   Delivered via Web3Forms
                 </p>
               </div>

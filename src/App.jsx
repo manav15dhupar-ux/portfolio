@@ -7,6 +7,7 @@ import { IntroCurtain } from './components/IntroCurtain';
 import { Header } from './components/Header';
 import { MenuOverlay } from './components/MenuOverlay';
 import { Hero } from './sections/Hero';
+import { ProofBand } from './sections/ProofBand';
 import { SkillsOrbit } from './sections/SkillsOrbit';
 import { About } from './sections/About';
 import { Projects } from './sections/Projects';
@@ -180,6 +181,7 @@ export default function App() {
         {/* Complete editorial portfolio */}
         <main>
           <Hero onNavigate={handleNavigate} />
+          <ProofBand />
           <SkillsOrbit />
           <About />
           <Projects />

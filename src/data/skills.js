@@ -7,7 +7,7 @@ export const orbitRings = [
     chipClass: 'orbit-chip-inner',
     borderColor: 'var(--soft)',
     dotColor: 'var(--soft)',
-    diameter: 192, // px inside the 520x520 logical square
+    diameter: 212, // px inside the 560x560 logical square
     items: ['Python', 'NumPy', 'Pandas', 'Matplotlib', 'OpenRouter'],
   },
   {
@@ -17,7 +17,7 @@ export const orbitRings = [
     chipClass: 'orbit-chip-middle',
     borderColor: 'var(--accent)',
     dotColor: 'var(--accent)',
-    diameter: 312,
+    diameter: 340,
     items: [
       'Docker',
       'FastAPI',
@@ -36,7 +36,7 @@ export const orbitRings = [
     chipClass: 'orbit-chip-outer',
     borderColor: 'rgba(52, 69, 76, 0.4)',
     dotColor: 'rgba(52, 69, 76, 0.45)',
-    diameter: 428,
+    diameter: 456,
     items: ['SQL', 'C++', 'JavaScript', 'HTML', 'Bootstrap', 'Git', 'JSON', 'CSV'],
   },
 ];

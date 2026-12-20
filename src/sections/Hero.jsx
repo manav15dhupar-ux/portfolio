@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/profile';
 import { MagneticButton } from '../components/MagneticButton';
@@ -6,13 +7,15 @@ import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
 const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
 /**
- * Editorial Hero section:
- * - Fluid Cormorant Garamond display name with italic surname & tight smaller --accent period
- * - Right-side editorial detail block (location, focus, thin rule, rotating circular badge)
- * - Balanced tagline + "Open to internships" chip + 3 proof tiles (100K / 4 / 2)
+ * Modern editorial Hero:
+ * - Right: Arch-shaped portrait (/manav.jpg) on --soft with mix-blend-mode multiply
+ * - Left: Giant Instrument Serif "Manav / Dhupar." overlapping the arch's left edge
+ * - Directly beneath the name: tagline, "Open to internships" chip, and two CTAs
+ * - Mobile: Arch stacks above the name, centered and smaller with zero overlap
  */
 export function Hero({ onNavigate }) {
   const prefersReduced = usePrefersReducedMotion();
+  const [imgError, setImgError] = useState(false);
 
   const lineReveal = (delay) => ({
     initial: prefersReduced ? { y: 0, opacity: 1 } : { y: '108%', opacity: 1 },
@@ -38,124 +41,75 @@ export function Hero({ onNavigate }) {
     <section
       id="top"
       aria-label="Introduction"
-      className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1440px] flex-col justify-between px-5 pb-10 pt-8 sm:px-8 sm:pt-12 lg:px-12 lg:pb-12 lg:pt-14"
+      className="relative mx-auto max-w-[1440px] px-5 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-8 lg:px-12 lg:pb-14 lg:pt-8"
     >
-      {/* Top editorial metadata row */}
-      <motion.div
-        {...fadeUp(0.38)}
-        className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4"
-      >
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-          Portfolio · Vol. 01
-        </p>
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/75">
-          {profile.role}
-        </p>
-      </motion.div>
-
-      {/* Main asymmetric hero stage */}
-      <div className="my-auto py-10 sm:py-14 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          {/* Left 9 cols: huge display name */}
-          <div className="lg:col-span-9">
-            <h1 className="font-display font-normal text-ink">
-              <span className="block overflow-hidden pb-1">
-                <motion.span
-                  {...lineReveal(0.28)}
-                  className="block text-[clamp(4rem,12.2vw,10.8rem)] leading-[0.88] tracking-[-0.03em]"
-                >
-                  {profile.firstName}
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden pb-2 sm:pl-[8%] lg:pl-[14%]">
-                <motion.span
-                  {...lineReveal(0.4)}
-                  className="inline-block pr-4 text-[clamp(4rem,12.2vw,10.8rem)] italic leading-[0.88] tracking-[-0.025em] text-ink"
-                >
-                  {profile.lastName}
-                  <span
-                    aria-hidden="true"
-                    className="ml-[-0.03em] not-italic text-[0.62em] text-accent"
-                  >
-                    .
-                  </span>
-                </motion.span>
-              </span>
-            </h1>
-          </div>
-
-          {/* Right 3 cols: clean editorial detail block + rotating badge */}
-          <motion.aside
-            {...fadeUp(0.52)}
-            aria-label="Current details"
-            className="flex items-end justify-between gap-6 border-t border-border pt-6 lg:col-span-3 lg:flex-col lg:items-end lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 lg:text-right"
-          >
-            <div className="space-y-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-                  Based in
-                </p>
-                <p className="mt-1 font-sans text-sm font-medium text-ink">
-                  {profile.location}
-                </p>
-              </div>
-
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-                  Focus
-                </p>
-                <p className="mt-1 font-sans text-sm font-medium text-ink">
-                  Machine Learning · MLOps
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-end gap-4">
-              <span
-                aria-hidden="true"
-                className="hidden h-px w-16 bg-border lg:block"
+      <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-0">
+        {/* Arch Portrait — above name on mobile, right side behind overlapping name on desktop */}
+        <motion.div
+          {...fadeUp(0.32)}
+          className="relative z-0 order-1 mx-auto w-full max-w-[230px] sm:max-w-[270px] lg:order-2 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:ml-auto lg:mr-0 lg:max-w-[490px]"
+        >
+          <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-full rounded-b-[16px] bg-soft">
+            {!imgError ? (
+              <img
+                src={profile.photoUrl}
+                alt={`Portrait of ${profile.name}`}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                onError={() => setImgError(true)}
+                className="h-full w-full scale-[1.03] object-cover object-top mix-blend-multiply"
               />
-              <div className="relative h-24 w-24 shrink-0 sm:h-28 sm:w-28">
-                <svg
-                  viewBox="0 0 120 120"
-                  className="badge-spin h-full w-full text-accent"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <path
-                      id="hero-badge-circle"
-                      d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
-                    />
-                  </defs>
-                  <text
-                    className="fill-current font-mono font-medium uppercase"
-                    fontSize="10.8"
-                    letterSpacing="2.8"
-                  >
-                    <textPath href="#hero-badge-circle" startOffset="0%">
-                      OPEN TO INTERNSHIPS · 2026 ·
-                    </textPath>
-                  </text>
-                </svg>
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 flex items-center justify-center font-mono text-[11px] font-medium text-ink"
-                >
-                  ↓
+            ) : (
+              <div className="flex h-full w-full items-center justify-center">
+                <span className="font-display text-6xl italic text-ink">
+                  {profile.monogram}
                 </span>
               </div>
-            </div>
-          </motion.aside>
-        </div>
+            )}
+          </div>
+        </motion.div>
 
-        {/* Lower block: status chip + balanced tagline + CTAs */}
-        <motion.div
-          {...fadeUp(0.6)}
-          className="mt-9 grid grid-cols-1 gap-8 border-t border-border pt-7 lg:mt-12 lg:grid-cols-12 lg:items-end lg:gap-10"
-        >
-          <div className="lg:col-span-4">
+        {/* Name, Tagline, Status Chip & CTAs — overlaps left edge of arch on desktop */}
+        <div className="relative z-10 order-2 flex w-full flex-col items-start lg:order-1 lg:col-span-9 lg:col-start-1 lg:row-start-1 lg:pr-6">
+          <h1 className="w-full font-display font-normal text-ink">
+            <span className="block overflow-hidden pb-1">
+              <motion.span
+                {...lineReveal(0.24)}
+                className="block text-[clamp(4.2rem,14vw,12rem)] leading-[0.84] tracking-[-0.025em]"
+              >
+                {profile.firstName}
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-2 sm:pl-[8%] lg:pl-[28%]">
+              <motion.span
+                {...lineReveal(0.36)}
+                className="inline-block pr-4 text-[clamp(4.2rem,14vw,12rem)] italic leading-[0.86] tracking-[-0.02em] text-ink"
+              >
+                {profile.lastName}
+                <span
+                  aria-hidden="true"
+                  className="ml-[-0.01em] not-italic text-[0.72em] text-accent"
+                >
+                  .
+                </span>
+              </motion.span>
+            </span>
+          </h1>
+
+          <motion.div
+            {...fadeUp(0.5)}
+            className="mt-6 flex max-w-[30rem] flex-col items-start gap-4 lg:mt-8 lg:pr-8"
+          >
+            <p
+              className="font-sans text-lg font-normal leading-[1.45] text-ink sm:text-xl lg:text-[1.42rem]"
+              style={{ textWrap: 'balance' }}
+            >
+              {profile.tagline}
+            </p>
+
             <span
-              className="inline-flex items-center gap-2.5 rounded-full border border-border bg-soft-pill px-4 py-2 font-mono text-[11px] font-medium tracking-[0.04em] text-ink"
+              className="inline-flex items-center gap-2 rounded-full bg-soft-pill px-4 py-1.5 font-sans text-xs font-medium text-ink"
               aria-label="Availability: Open to internships"
             >
               <span
@@ -164,17 +118,8 @@ export function Hero({ onNavigate }) {
               />
               Open to internships
             </span>
-          </div>
 
-          <div className="lg:col-span-8 lg:pl-6">
-            <p
-              className="max-w-3xl font-sans text-xl font-normal leading-[1.35] tracking-[-0.01em] text-ink sm:text-2xl lg:text-[1.78rem]"
-              style={{ textWrap: 'balance' }}
-            >
-              {profile.tagline}
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3.5">
+            <div className="mt-2 flex flex-wrap items-center gap-3.5">
               <MagneticButton>
                 <a
                   href="#projects"
@@ -192,50 +137,18 @@ export function Hero({ onNavigate }) {
                 <a
                   href={profile.resumeUrl}
                   download
-                  className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-soft-pill px-6 py-3 font-sans text-sm font-medium text-ink transition-colors duration-300 hover:border-accent hover:bg-soft-hover"
+                  className="inline-flex items-center gap-2 rounded-full border border-ink/35 bg-transparent px-6 py-3 font-sans text-sm font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-soft-pill"
                 >
                   Download Resume
-                  <span aria-hidden="true" className="font-mono text-xs">
+                  <span aria-hidden="true" className="text-xs">
                     ↓
                   </span>
                 </a>
               </MagneticButton>
             </div>
-          </div>
-        </motion.div>
-
-        {/* Three proof tiles */}
-        <motion.div
-          {...fadeUp(0.7)}
-          aria-label="Highlights"
-          className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-5"
-        >
-          {profile.proofTiles.map((tile) => (
-            <div
-              key={tile.label}
-              className="group flex items-baseline justify-between gap-4 rounded-2xl border border-border bg-card px-5 py-4 transition-[transform,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-soft sm:flex-col sm:items-start sm:justify-center sm:gap-1 sm:px-6 sm:py-5"
-            >
-              <span className="font-display lining-nums text-[clamp(2.3rem,4vw,3.3rem)] font-medium leading-none tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent">
-                {tile.value}
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-                {tile.label}
-              </span>
-            </div>
-          ))}
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
-
-      {/* Bottom scroll cue */}
-      <motion.div
-        {...fadeUp(0.78)}
-        className="flex items-center justify-between pt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent"
-      >
-        <span>Scroll to explore</span>
-        <span aria-hidden="true" className="text-sm leading-none">
-          ↓
-        </span>
-      </motion.div>
     </section>
   );
 }
